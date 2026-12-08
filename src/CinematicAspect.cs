@@ -48,29 +48,30 @@ namespace CinematicAspect
     {
         private VideoPlayer vp;
 #if TEST
-        private bool logged;
+        private float nextShot = 1f;
 #endif
 
         private void LateUpdate()
         {
             if (vp == null) vp = GetComponent<VideoPlayer>();
             if (vp == null) return;
+#if TEST
+            bool nofix = System.IO.File.Exists(System.IO.Path.Combine(Application.persistentDataPath, "cinematic_test_nofix"));
+            if (vp.isPlaying && vp.time >= nextShot)
+            {
+                string dir = System.IO.Path.Combine(Application.persistentDataPath, "cinematic_shots");
+                System.IO.Directory.CreateDirectory(dir);
+                string f = System.IO.Path.Combine(dir, gameObject.scene.name + "_" + (nofix ? "before" : "after") + "_" + ((int)nextShot).ToString("000") + ".png");
+                ScreenCapture.CaptureScreenshot(f);
+                nextShot += 3f;
+            }
+            if (nofix) return;
+#endif
             if (vp.aspectRatio != VideoAspectRatio.Stretch)
             {
                 CinematicAspect.Instance.Log("Video '" + gameObject.name + "' (" + gameObject.scene.name + ") : aspectRatio " + vp.aspectRatio + " -> Stretch");
                 vp.aspectRatio = VideoAspectRatio.Stretch;
             }
-#if TEST
-            if (!logged && vp.frame >= 240)
-            {
-                logged = true;
-                Renderer r = GetComponent<Renderer>();
-                Texture tex = r != null ? r.material.mainTexture : null;
-                CinematicAspect.Instance.Log("TEST tex " + (tex != null ? tex.width + "x" + tex.height : "null") + " écran " + Screen.width + "x" + Screen.height);
-                string f = System.IO.Path.Combine(Application.persistentDataPath, "cinematic_test.png");
-                ScreenCapture.CaptureScreenshot(f);
-            }
-#endif
         }
     }
 

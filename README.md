@@ -4,6 +4,18 @@ A Hollow Knight mod that fixes squashed video cinematics (intro, endings, etc.) 
 
 Made to be used with [WideCamera](https://github.com/SFGrenade/WideCamera) on ultrawide screens (21:9, 32:9, 48:9...). It is installed automatically as a dependency.
 
+## Before / after
+
+Screenshots from the intro cinematic, on a 32:9 screen (5120x1440). Same moment of the video in each pair.
+
+The Black Egg:
+
+![Before / after - Black Egg](docs/black_egg.jpg)
+
+The Knight arriving at Dirtmouth:
+
+![Before / after - the Knight](docs/knight.jpg)
+
 ## The problem
 
 The game renders the 1920x1080 cutscene video into a texture the size of your screen, with Unity's
