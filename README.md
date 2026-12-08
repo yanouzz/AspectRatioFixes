@@ -48,15 +48,6 @@ Requires the Modding API.
 `build.ps1` compiles the mod with the C# compiler from the .NET Framework, against the game's `Managed` folder
 (edit the path at the top of the script if your game is installed elsewhere). The DLL goes into `bin/`.
 
----
-
-## En français
-
-Corrige les cinématiques vidéo de Hollow Knight écrasées sur les écrans qui ne sont pas en 16:9 (ultrawide surtout).
-Le jeu dessine la vidéo dans une texture à la taille de l'écran en mode « FitHorizontally », puis la plaque sur un cadre 16:9 :
-l'image est zoomée et tassée de gauche à droite. Le mod passe le lecteur en mode « Stretch » et la vidéo retrouve son vrai ratio,
-avec des bandes noires sur les côtés. À utiliser avec WideCamera (installé automatiquement via Lumafly).
-
 ## Credits
 
 Made by Yanis, with Claude Code (AI-assisted).
