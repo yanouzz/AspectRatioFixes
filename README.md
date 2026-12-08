@@ -50,4 +50,4 @@ Requires the Modding API.
 
 ## Credits
 
-Made by Yanis, with Claude Code (AI-assisted).
+Made with Claude Code (AI-assisted).
