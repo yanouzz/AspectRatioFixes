@@ -15,7 +15,7 @@ namespace CinematicAspect
 
         public CinematicAspect() : base("Cinematic Aspect") { }
 
-        public override string GetVersion() { return "1.1.0.0"; }
+        public override string GetVersion() { return "1.0.0.0"; }
 
         public override void Initialize()
         {
