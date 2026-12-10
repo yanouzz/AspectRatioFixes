@@ -45,8 +45,34 @@ Requires the Modding API.
 
 ## Building
 
-`build.ps1` compiles the mod with the C# compiler from the .NET Framework, against the game's `Managed` folder
-(edit the path at the top of the script if your game is installed elsewhere). The DLL goes into `bin/`.
+Requires the [.NET SDK](https://dotnet.microsoft.com/download) and Hollow Knight with the Modding API installed.
+
+```
+dotnet build -c Release
+```
+
+The project references the game's `Managed` folder through the `HollowKnightRefs` property. It defaults to the
+Steam install path; if your game is elsewhere, either pass it on the command line:
+
+```
+dotnet build -c Release -p:HollowKnightRefs="D:/Games/Hollow Knight/hollow_knight_Data/Managed"
+```
+
+or create a `LocalOverrides.targets` file next to the `.csproj` (ignored by git):
+
+```xml
+<Project>
+  <PropertyGroup>
+    <HollowKnightRefs>D:/Games/Hollow Knight/hollow_knight_Data/Managed</HollowKnightRefs>
+  </PropertyGroup>
+</Project>
+```
+
+Outputs:
+- `bin/Release/CinematicAspect.dll`
+- `bin/Publish/CinematicAspect.zip` (release package) and `bin/Publish/SHA256.txt`
+
+Add `-p:CopyToGame=true` to copy the DLL into the game's `Mods/CinematicAspect/` folder after building.
 
 ## Credits
 

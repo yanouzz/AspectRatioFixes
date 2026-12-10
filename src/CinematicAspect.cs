@@ -64,6 +64,15 @@ namespace CinematicAspect
                 string f = System.IO.Path.Combine(dir, gameObject.scene.name + "_" + (nofix ? "before" : "after") + "_" + ((int)nextShot).ToString("000") + ".png");
                 ScreenCapture.CaptureScreenshot(f);
                 nextShot += 3f;
+                Renderer r = GetComponent<Renderer>();
+                Camera cam = Camera.main;
+                foreach (Camera c in Camera.allCameras) if ((c.cullingMask & (1 << gameObject.layer)) != 0 && (cam == null || c.depth > cam.depth)) cam = c;
+                Bounds b = r.bounds;
+                Vector3 p0 = cam.WorldToScreenPoint(b.min), p1 = cam.WorldToScreenPoint(b.max);
+                Texture tex = r.material.mainTexture;
+                CinematicAspect.Instance.Log("TEST t=" + vp.time.ToString("F1") + " quad on screen " + Mathf.Abs(p1.x - p0.x).ToString("F0") + "x" + Mathf.Abs(p1.y - p0.y).ToString("F0")
+                    + " tex " + (tex != null ? tex.width + "x" + tex.height : "null") + " screen " + Screen.width + "x" + Screen.height
+                    + " cam '" + cam.name + "' aspect " + cam.aspect.ToString("F3") + " rect " + cam.pixelRect + " lossyScale " + transform.lossyScale + " video " + vp.width + "x" + vp.height + " mode " + vp.aspectRatio);
             }
             if (nofix) return;
 #endif
@@ -90,7 +99,7 @@ namespace CinematicAspect
                 string sc = "Opening_Sequence";
                 string f = System.IO.Path.Combine(Application.persistentDataPath, "cinematic_test_scene.txt");
                 if (System.IO.File.Exists(f)) sc = System.IO.File.ReadAllText(f).Trim();
-                CinematicAspect.Instance.Log("TEST : chargement de " + sc);
+                CinematicAspect.Instance.Log("TEST: loading " + sc);
                 UnityEngine.SceneManagement.SceneManager.LoadScene(sc);
             }
         }

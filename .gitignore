@@ -1,2 +1,7 @@
 bin/
+obj/
 release/
+LocalOverrides.targets
+.vs/
+.idea/
+*.user

@@ -1,0 +1,81 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <RootNamespace>CinematicAspect</RootNamespace>
+    <AssemblyName>CinematicAspect</AssemblyName>
+    <AssemblyTitle>CinematicAspect</AssemblyTitle>
+    <Product>CinematicAspect</Product>
+    <Description>Fixes squashed video cinematics on non-16:9 screens</Description>
+    <Copyright>Copyright © yanouzz 2026</Copyright>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>$(AssemblyVersion)</FileVersion>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>false</ImplicitUsings>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=source</PathMap>
+    <OutputPath>bin/$(Configuration)/</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <ExportDir>bin/Publish</ExportDir>
+    <!-- Path to the game's Managed folder (with the Modding API installed).
+         Override it in LocalOverrides.targets or with: dotnet build -p:HollowKnightRefs="path/to/Managed" -->
+    <HollowKnightRefs Condition="'$(HollowKnightRefs)' == ''">C:/Program Files (x86)/Steam/steamapps/common/Hollow Knight/hollow_knight_Data/Managed</HollowKnightRefs>
+  </PropertyGroup>
+
+  <Import Project="LocalOverrides.targets" Condition="Exists('LocalOverrides.targets')" />
+
+  <ItemDefinitionGroup>
+    <Reference>
+      <Private>false</Private>
+    </Reference>
+  </ItemDefinitionGroup>
+
+  <ItemGroup>
+    <Reference Include="$(HollowKnightRefs)/mscorlib.dll" />
+    <Reference Include="$(HollowKnightRefs)/System.dll" />
+    <Reference Include="$(HollowKnightRefs)/System.Core.dll" />
+    <Reference Include="$(HollowKnightRefs)/netstandard.dll" />
+    <Reference Include="$(HollowKnightRefs)/Assembly-CSharp.dll" />
+    <Reference Include="$(HollowKnightRefs)/MMHOOK_Assembly-CSharp.dll" />
+    <Reference Include="$(HollowKnightRefs)/PlayMaker.dll" />
+    <Reference Include="$(HollowKnightRefs)/UnityEngine.dll" />
+    <Reference Include="$(HollowKnightRefs)/UnityEngine.CoreModule.dll" />
+    <Reference Include="$(HollowKnightRefs)/UnityEngine.VideoModule.dll" />
+  </ItemGroup>
+
+  <!-- Only for the TEST build (dotnet build -p:DefineConstants=TEST), which loads a cinematic from the title menu and takes screenshots -->
+  <ItemGroup Condition="$(DefineConstants.Contains('TEST'))">
+    <Reference Include="$(HollowKnightRefs)/UnityEngine.ScreenCaptureModule.dll" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="README.md" />
+    <None Include="LICENSE" />
+  </ItemGroup>
+
+  <Target Name="CheckHollowKnightRefs" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(HollowKnightRefs)/Assembly-CSharp.dll')"
+           Text="Hollow Knight's Managed folder was not found at '$(HollowKnightRefs)'. Set HollowKnightRefs in LocalOverrides.targets or pass -p:HollowKnightRefs=..." />
+  </Target>
+
+  <!-- Release package: bin/Publish/CinematicAspect.zip (dll + README + LICENSE) and its SHA256 -->
+  <Target Name="PackageMod" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+    <RemoveDir Directories="$(ExportDir)" />
+    <MakeDir Directories="$(ExportDir)/zip" />
+    <Copy SourceFiles="$(TargetPath);README.md;LICENSE" DestinationFolder="$(ExportDir)/zip" />
+    <ZipDirectory SourceDirectory="$(ExportDir)/zip" DestinationFile="$(ExportDir)/$(TargetName).zip" />
+    <RemoveDir Directories="$(ExportDir)/zip" />
+    <GetFileHash Files="$(ExportDir)/$(TargetName).zip" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="ZipHash" />
+    </GetFileHash>
+    <WriteLinesToFile File="$(ExportDir)/SHA256.txt" Lines="@(ZipHash->'%(FileHash)')" Overwrite="true" />
+    <Message Importance="high" Text="Package: $(ExportDir)/$(TargetName).zip  SHA256: @(ZipHash->'%(FileHash)')" />
+  </Target>
+
+  <!-- Optional: copy the built mod into the game's Mods folder (dotnet build -p:CopyToGame=true) -->
+  <Target Name="CopyToGame" AfterTargets="Build" Condition="'$(CopyToGame)' == 'true'">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(HollowKnightRefs)/Mods/$(TargetName)/" />
+  </Target>
+</Project>
