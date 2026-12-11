@@ -1,10 +1,19 @@
-# Cinematic Aspect
+# Aspect Ratio Fixes
 
-A Hollow Knight mod that fixes squashed video cinematics (intro, endings, etc.) on screens that are not 16:9.
+A Hollow Knight mod with two fixes for ultrawide screens and for players who switch between displays:
 
-Made to be used with [WideCamera](https://github.com/SFGrenade/WideCamera) on ultrawide screens (21:9, 32:9, 48:9...). It is installed automatically as a dependency.
+- **Cinematics**: video cutscenes (intro, endings...) are shown in 16:9 without distortion on screens that are not 16:9.
+- **Native resolution at startup**: the game switches to the native resolution of the display it runs on, so moving
+  between a 32:9 monitor and a 16:9 TV no longer gives a stretched image or big black bars.
 
-## Before / after
+Each fix can be turned on or off in **Options > Mods > Aspect Ratio Fixes**.
+
+Made to be used with [WideCamera](https://github.com/SFGrenade/WideCamera) on ultrawide screens (21:9, 32:9, 48:9...).
+It is installed automatically as a dependency.
+
+Formerly named **Cinematic Aspect**.
+
+## Cinematics: before / after
 
 Screenshots from the intro cinematic, on a 32:9 screen (5120x1440). Same moment of the video in each pair.
 
@@ -16,7 +25,7 @@ The Knight arriving at Dirtmouth:
 
 ![Before / after - the Knight](docs/knight.jpg)
 
-## The problem
+## Cinematics: the problem
 
 The game renders the 1920x1080 cutscene video into a texture the size of your screen, with Unity's
 `VideoAspectRatio.FitHorizontally`, then shows that texture on a 16:9 quad. On a non-16:9 screen, the video
@@ -25,9 +34,9 @@ The result: the cinematic looks zoomed in and squashed horizontally.
 
 This happens in the base game too, but most players only notice it with WideCamera on an ultrawide screen.
 
-## The fix
+## Cinematics: the fix
 
-Cinematic Aspect sets the video player to `VideoAspectRatio.Stretch`. The video fills the screen-sized texture,
+The mod sets the video player to `VideoAspectRatio.Stretch`. The video fills the screen-sized texture,
 and the 16:9 quad brings it back to its real aspect ratio. Cinematics display in 16:9, undistorted, with black bars
 on the sides.
 
@@ -36,11 +45,25 @@ The fix depends on the aspect ratio, not the resolution, so 720p, 1080p, 1440p, 
 Tested on the intro (same video frame compared with a native 16:9 screen): 16:10, 21:9 (3440x1440), 32:9 (5120x1440)
 and 48:9 (3840x720), with WideCamera, and 21:9 without WideCamera.
 
+## Native resolution at startup
+
+Unity saves the last resolution and reuses it on the next launch, even if you are now on another display:
+
+- after playing on a 32:9 monitor (5120x1440), a 4K TV gets 3840x1440 stretched to the whole screen;
+- after playing on a 16:9 screen, a 32:9 monitor gets a 16:9 image with big black bars.
+
+The usual workaround is to change the resolution in the options each time, or to delete the game's registry key
+(which also resets volume, brightness and key bindings).
+
+At startup, when the game is fullscreen, the mod compares the game's resolution with the native resolution of the
+current display and switches to the native one if they differ. In windowed mode it does nothing. Your settings and
+the registry are left untouched.
+
 ## Installation
 
-Install it with [Lumafly](https://themulhima.github.io/Lumafly/) (search for "Cinematic Aspect"). WideCamera is installed with it.
+Install it with [Lumafly](https://themulhima.github.io/Lumafly/) (search for "Aspect Ratio Fixes"). WideCamera is installed with it.
 
-Manual install: put `CinematicAspect.dll` in `hollow_knight_Data/Managed/Mods/CinematicAspect/`.
+Manual install: put `AspectRatioFixes.dll` in `hollow_knight_Data/Managed/Mods/AspectRatioFixes/`.
 Requires the Modding API.
 
 ## Building
@@ -69,10 +92,10 @@ or create a `LocalOverrides.targets` file next to the `.csproj` (ignored by git)
 ```
 
 Outputs:
-- `bin/Release/CinematicAspect.dll`
-- `bin/Publish/CinematicAspect.zip` (release package) and `bin/Publish/SHA256.txt`
+- `bin/Release/AspectRatioFixes.dll`
+- `bin/Publish/AspectRatioFixes.zip` (release package) and `bin/Publish/SHA256.txt`
 
-Add `-p:CopyToGame=true` to copy the DLL into the game's `Mods/CinematicAspect/` folder after building.
+Add `-p:CopyToGame=true` to copy the DLL into the game's `Mods/AspectRatioFixes/` folder after building.
 
 ## Credits
 

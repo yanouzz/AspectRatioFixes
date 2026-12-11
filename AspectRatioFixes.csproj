@@ -1,13 +1,13 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net472</TargetFramework>
-    <RootNamespace>CinematicAspect</RootNamespace>
-    <AssemblyName>CinematicAspect</AssemblyName>
-    <AssemblyTitle>CinematicAspect</AssemblyTitle>
-    <Product>CinematicAspect</Product>
-    <Description>Fixes squashed video cinematics on non-16:9 screens</Description>
+    <RootNamespace>AspectRatioFixes</RootNamespace>
+    <AssemblyName>AspectRatioFixes</AssemblyName>
+    <AssemblyTitle>AspectRatioFixes</AssemblyTitle>
+    <Product>AspectRatioFixes</Product>
+    <Description>Aspect ratio fixes for ultrawide and multi-display setups</Description>
     <Copyright>Copyright © yanouzz 2026</Copyright>
-    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <AssemblyVersion>1.1.0.0</AssemblyVersion>
     <FileVersion>$(AssemblyVersion)</FileVersion>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
@@ -60,7 +60,7 @@
            Text="Hollow Knight's Managed folder was not found at '$(HollowKnightRefs)'. Set HollowKnightRefs in LocalOverrides.targets or pass -p:HollowKnightRefs=..." />
   </Target>
 
-  <!-- Release package: bin/Publish/CinematicAspect.zip (dll + README + LICENSE) and its SHA256 -->
+  <!-- Release package: bin/Publish/AspectRatioFixes.zip (dll + README + LICENSE) and its SHA256 -->
   <Target Name="PackageMod" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
     <RemoveDir Directories="$(ExportDir)" />
     <MakeDir Directories="$(ExportDir)/zip" />
