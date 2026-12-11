@@ -11,7 +11,6 @@ namespace AspectRatioFixes
     {
         internal static void RunAtStartup()
         {
-            if (!AspectRatioFixes.GS.FixResolution) return;
             GameObject go = new GameObject("AspectRatioFixes.ResolutionFix");
             Object.DontDestroyOnLoad(go);
             go.AddComponent<ResolutionChecker>();
@@ -58,6 +57,11 @@ namespace AspectRatioFixes
             if (nativeW <= 0 || nativeH <= 0)
             {
                 AspectRatioFixes.Instance.LogWarn($"Native resolution unknown ({nativeW}x{nativeH}), keeping {w}x{h}");
+                return false;
+            }
+            if (!AspectRatioFixes.GS.FixResolution)
+            {
+                AspectRatioFixes.Instance.Log($"Native resolution fix disabled: game started at {w}x{h} ({mode}), display is {nativeW}x{nativeH}");
                 return false;
             }
             if (w == nativeW && h == nativeH)
