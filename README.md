@@ -96,7 +96,3 @@ Outputs:
 - `bin/Publish/AspectRatioFixes.zip` (release package) and `bin/Publish/SHA256.txt`
 
 Add `-p:CopyToGame=true` to copy the DLL into the game's `Mods/AspectRatioFixes/` folder after building.
-
-## Credits
-
-Made with Claude Code (AI-assisted).
