@@ -4,7 +4,7 @@ A Hollow Knight mod with two fixes for ultrawide screens and for players who swi
 
 - **Cinematics**: video cutscenes (intro, endings...) are shown in 16:9 without distortion on screens that are not 16:9.
 - **Native resolution at startup**: the game switches to the native resolution of the display it runs on, so moving
-  between a 32:9 monitor and a 16:9 TV no longer gives a stretched image or big black bars.
+  between displays no longer gives a stretched image or black bars.
 
 Each fix can be turned on or off in **Options > Mods > Aspect Ratio Fixes**.
 
@@ -50,7 +50,8 @@ and 48:9 (3840x720), with WideCamera, and 21:9 without WideCamera.
 Unity saves the last resolution and reuses it on the next launch, even if you are now on another display:
 
 - after playing on a 32:9 monitor (5120x1440), a 4K TV gets 3840x1440 stretched to the whole screen;
-- after playing on a 16:9 screen, a 32:9 monitor gets a 16:9 image with big black bars.
+- after playing on a 1440p 16:9 screen (2560x1440), a 32:9 monitor gets a 16:9 image with big black bars;
+- after playing on a 4K TV (3840x2160), a 32:9 monitor gets something like 3840x1440 instead of 5120x1440.
 
 The usual workaround is to change the resolution in the options each time, or to delete the game's registry key
 (which also resets volume, brightness and key bindings).
