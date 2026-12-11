@@ -47,11 +47,14 @@ and 48:9 (3840x720), with WideCamera, and 21:9 without WideCamera.
 
 ## Native resolution at startup
 
-Unity saves the last resolution and reuses it on the next launch, even if you are now on another display:
+Unity saves the last resolution and reuses it on the next launch, even if you are now on another display.
+When the saved resolution doesn't fit the new display, it is only shrunk to fit, not replaced by the native one:
 
-- after playing on a 32:9 monitor (5120x1440), a 4K TV gets 3840x1440 stretched to the whole screen;
-- after playing on a 1440p 16:9 screen (2560x1440), a 32:9 monitor gets a 16:9 image with big black bars;
-- after playing on a 4K TV (3840x2160), a 32:9 monitor gets something like 3840x1440 instead of 5120x1440.
+- after playing on a 4K TV (3840x2160), a 32:9 monitor (5120x1440) gets 3840x1440: a narrower image with black bars
+  on the sides (tested);
+- after playing on a 1440p 16:9 screen (2560x1440), a 32:9 monitor gets the same 16:9 image with big black bars;
+- a resolution forced with Steam launch options (`-screen-width` / `-screen-height`) has the same effect: a
+  5120x1440 launch option on a 4K TV gives 3840x1440 stretched to the whole screen (tested).
 
 The usual workaround is to change the resolution in the options each time, or to delete the game's registry key
 (which also resets volume, brightness and key bindings).
