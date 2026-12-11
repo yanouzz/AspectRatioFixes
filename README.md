@@ -52,7 +52,7 @@ When the saved resolution doesn't fit the new display, it is only shrunk to fit,
 
 - after playing on a 4K TV (3840x2160), a 32:9 monitor (5120x1440) gets 3840x1440: a narrower image with black bars
   on the sides (tested);
-- after playing on a 1440p 16:9 screen (2560x1440), a 32:9 monitor gets the same 16:9 image with big black bars;
+- after playing on a 1440p 16:9 screen (2560x1440), a 32:9 monitor keeps 2560x1440: a 16:9 image with big black bars;
 - a resolution forced with Steam launch options (`-screen-width` / `-screen-height`) has the same effect: a
   5120x1440 launch option on a 4K TV gives 3840x1440 stretched to the whole screen (tested).
 
